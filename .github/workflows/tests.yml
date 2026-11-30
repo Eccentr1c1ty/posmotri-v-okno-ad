@@ -1,22 +1,21 @@
-name: Tests
+name: Project checks
 
 on:
   push:
-    branches:
-      - '**'
-    tags:
-      - '**'
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
-      - name: Check if the repository is private
-        run: exit 1
-        if: ${{github.event.repository.private}}
-      - name: Tests
-        uses: Yandex-Practicum/test-project-action@v1
+        uses: actions/checkout@v4
         with:
-          project: 'posmotri-v-okno-ad'
+          persist-credentials: false
+      - name: Check JavaScript syntax
+        run: node --check scripts/script.js
+      - name: Check project files
+        run: node --test tests/project.test.cjs
